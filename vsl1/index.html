@@ -931,7 +931,8 @@
           pitchBound = true;
           var listPitch = {
             "6ae3f3506efe4af039149475": { delay: 3089 },
-            "6ae3f19fd3ed53b381caa748": { delay: 3208 }
+            "6ae3f19fd3ed53b381caa748": { delay: 3208 },
+            "6b14ac3647f0d0c98a355fe4": { delay: 2784 }
           };
           var alreadyInitialized = false;
           document.addEventListener("player:ready", function (event) {
@@ -939,7 +940,8 @@
             var detail = event.detail || {};
             var config = detail.config || {};
             var player = detail.player || document.querySelector("vturb-smartplayer");
-            var playerId = config.id;
+            var playerId = config.id || (player && player.id) || "";
+            playerId = String(playerId).replace(/^vid-/, "");
             var pitchConfig = listPitch[playerId];
             if (!playerId || !pitchConfig || !player || typeof player.displayHiddenElements !== "function") return;
             alreadyInitialized = true;
